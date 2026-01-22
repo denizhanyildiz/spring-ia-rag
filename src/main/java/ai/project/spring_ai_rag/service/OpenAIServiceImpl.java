@@ -28,14 +28,14 @@ public class OpenAIServiceImpl implements OpenAIService {
     private final ChatModel chatModel;
     private final SimpleVectorStore simpleVectorStore;
 
-    @Value("classpath:/templates/rag-prompt-template.st")
+    @Value("classpath:/templates/rag-prompt-template-meta.st")
     private Resource ragPromptTemplate;
 
     @Override
     public Answer getAnswer(Question question) {
         List<Document> documents = simpleVectorStore.similaritySearch(SearchRequest.builder()
                 .query(question.question())
-                .topK(4)
+                .topK(5)
                 .build());
         List<String> contentList = documents.stream().map(Document::getContent).toList();
 
