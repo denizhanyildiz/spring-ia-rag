@@ -3,8 +3,14 @@ spring:
     name: spring-ai-rag
   ai:
     openai:
-      .api-key: ${OPENAI_API_KEY}
+      api-key: ${OPENAI_API_KEY}
+      embedding:
+        options:
+          model: text-embedding-3-small
+
 
 sfg:
   aiapp:
-    vectorStorePath: classpath:tmp/vectorstore.json
+    vectorStorePath: /tmp/vectorstore.json
+    documentsToLoad:
+      - classpath:/movies500.csv
