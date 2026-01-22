@@ -5,7 +5,6 @@ import ai.project.spring_ai_rag.model.Question;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.model.ChatResponse;
-import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.ai.document.Document;
@@ -18,9 +17,6 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Created by jt, Spring Framework Guru.
- */
 @RequiredArgsConstructor
 @Service
 public class OpenAIServiceImpl implements OpenAIService {
